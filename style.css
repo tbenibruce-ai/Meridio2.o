@@ -1,0 +1,28 @@
+/* Deep, shifting background (No white) */
+@keyframes darkMeshGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.dashboard-body {
+  background: linear-gradient(-45deg, #090d16, #120c24, #1b0a2a, #031b33, #021e1a);
+  background-size: 400% 400%;
+  animation: darkMeshGradient 15s ease infinite;
+  min-height: 100vh;
+}
+
+/* Glass Panels with absolute clarity */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+.glass-card-hover:hover {
+  background: rgba(30, 41, 59, 0.9);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  transition: all 0.2s ease-in-out;
+}

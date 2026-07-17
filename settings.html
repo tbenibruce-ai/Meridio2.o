@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Meridio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body text-white font-sans flex min-h-screen">
+
+  <aside class="hidden lg:flex flex-col w-64 h-screen sticky top-0 glass-panel p-6 border-r-2 border-white/10">
+    <div class="mb-10">
+      <a href="index.html" class="text-3xl font-black tracking-wider text-white">🖋️ Meridio</a>
+    </div>
+
+    <nav class="flex-grow space-y-3">
+      <a href="dashboard.html" id="nav-overview" class="flex items-center space-x-3 p-3 rounded-xl text-gray-200 hover:bg-slate-800/80 font-semibold border border-transparent hover:border-white/10 transition">
+        <i class="fa-solid fa-house text-blue-400"></i>
+        <span>Overview</span>
+      </a>
+      <a href="library.html" id="nav-library" class="flex items-center space-x-3 p-3 rounded-xl text-gray-200 hover:bg-slate-800/80 font-semibold border border-transparent hover:border-white/10 transition">
+        <i class="fa-solid fa-book-open text-purple-400"></i>
+        <span>My Library</span>
+      </a>
+      <a href="analytics.html" id="nav-analytics" class="flex items-center space-x-3 p-3 rounded-xl text-gray-200 hover:bg-slate-800/80 font-semibold border border-transparent hover:border-white/10 transition">
+        <i class="fa-solid fa-chart-line text-emerald-400"></i>
+        <span>Analytics</span>
+      </a>
+      <a href="settings.html" id="nav-settings" class="flex items-center space-x-3 p-3 rounded-xl bg-blue-600 text-white font-bold shadow-md">
+        <i class="fa-solid fa-gear text-lg"></i>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="pt-6 border-t-2 border-white/10">
+      <a href="#" onclick="signOut()" class="flex items-center space-x-3 p-3 text-red-400 hover:text-red-300 font-bold">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Sign Out</span>
+      </a>
+    </div>
+  </aside>
+
+  <main class="flex-grow p-6 lg:p-10 overflow-y-auto">
+    <header class="mb-10">
+      <h1 class="text-4xl font-extrabold tracking-tight">Profile Settings</h1>
+      <p class="text-gray-300">Customize your workspace across 10 unique variables.</p>
+    </header>
+
+    <div class="glass-panel max-w-4xl p-8 rounded-3xl">
+      <form id="settings-form" onsubmit="saveProfileSettings(event)" class="space-y-8">
+        
+        <div>
+          <h2 class="text-lg font-extrabold text-blue-400 border-b border-white/10 pb-2 mb-4 uppercase tracking-wider">1. Profile Identity</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-bold text-gray-300 mb-2">Pen Name (Read-Only)</label>
+              <input type="text" id="settings-username" readonly class="w-full px-4 py-3 rounded-xl text-gray-500 bg-slate-950/60 border border-white/10 cursor-not-allowed font-mono">
+            </div>
+            <div>
+              <label for="settings-email" class="block text-sm font-bold text-gray-300 mb-2">Email Address (Option 1)</label>
+              <input type="email" id="settings-email" required class="w-full px-4 py-3 rounded-xl text-white bg-slate-900/80 border-2 border-white/10 focus:outline-none focus:border-purple-500 transition">
+            </div>
+          </div>
+          <div class="mt-4">
+            <label for="settings-bio" class="block text-sm font-bold text-gray-300 mb-2">Author Bio (Option 2)</label>
+            <textarea id="settings-bio" rows="3" placeholder="Tell readers about yourself..." class="w-full px-4 py-3 rounded-xl text-white bg-slate-900/80 border-2 border-white/10 focus:outline-none focus:border-purple-500 transition"></textarea>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-extrabold text-purple-400 border-b border-white/10 pb-2 mb-4 uppercase tracking-wider">2. Layout & Style Preference</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div>
+              <label for="settings-theme" class="block text-sm font-bold text-gray-300 mb-2">Dashboard Theme (Option 3)</label>
+              <select id="settings-theme" class="w-full px-4 py-3 rounded-xl text-white bg-slate-900/80 border-2 border-white/10 focus:outline-none focus:border-purple-500 transition cursor-pointer">
+                <option value="midnight">Deep Midnight</option>
+                <option value="sapphire">Ocean Sapphire</option>
+                <option value="obsidian">Monochrome Obsidian</option>
+              </select>
+            </div>
+            <div>
+              <label for="settings-font" class="block text-sm font-bold text-gray-300 mb-2">Reading Font (Option 4)</label>
+              <select id="settings-font" class="w-full px-4 py-3 rounded-xl text-white bg-slate-900/80 border-2 border-white/10 focus:outline-none focus:border-purple-500 transition cursor-pointer">
+                <option value="sans">Modern Sans</option>
+                <option value="serif">Classic Serif</option>
+                <option value="mono">Developer Mono</option>
+              </select>
+            </div>
+            <div>
+              <label for="settings-font-size" class="block text-sm font-bold text-gray-300 mb-2">Reading Font Size (Option 5)</label>
+              <select id="settings-font-size" class="w-full px-4 py-3 rounded-xl text-white bg-slate-900/80 border-2 border-white/10 focus:outline-none focus:border-purple-500 transition cursor-pointer">
+                <option value="small">Small (14px)</option>
+                <option value="medium" selected>Standard (16px)</option>
+                <option value="large">Large (20px)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-extrabold text-emerald-400 border-b border-white/10 pb-2 mb-4 uppercase tracking-wider">3. Visibility & Alerts</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label for="settings-privacy" class="block text-sm font-bold text-gray-300 mb-2">Library Visibility (Option 6)</label>
+              <select id="settings-privacy" class="w-full px-4 py-3 rounded-xl text-white bg-slate-900/80 border-2 border-white/10 focus:outline-none focus:border-purple-500 transition cursor-pointer">
+                <option value="public">Public (Everyone can see your profile stats)</option>
+                <option value="private">Private (Only show stats to me)</option>
+              </select>
+            </div>
+            <div>
+              <label for="settings-allow-follows" class="block text-sm font-bold text-gray-300 mb-2">Allow New Followers (Option 7)</label>
+              <select id="settings-allow-follows" class="w-full px-4 py-3 rounded-xl text-white bg-slate-900/80 border-2 border-white/10 focus:outline-none focus:border-purple-500 transition cursor-pointer">
+                <option value="yes">Yes, anyone can follow</option>
+                <option value="no">No, block new follows</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+            <div>
+              <label for="settings-email-alerts" class="block text-sm font-bold text-gray-300 mb-2">New Follower Emails (Option 8)</label>
+              <select id="settings-email-alerts" class="w-full px-4 py-3 rounded-xl text-white bg-slate-900/80 border-2 border-white/10 focus:outline-none focus:border-purple-500 transition cursor-pointer">
+                <option value="enabled">Enabled</option>
+                <option value="disabled">Disabled</option>
+              </select>
+            </div>
+            <div>
+              <label for="settings-weekly-stats" class="block text-sm font-bold text-gray-300 mb-2">Weekly Performance Reports (Option 9)</label>
+              <select id="settings-weekly-stats" class="w-full px-4 py-3 rounded-xl text-white bg-slate-900/80 border-2 border-white/10 focus:outline-none focus:border-purple-500 transition cursor-pointer">
+                <option value="enabled">Weekly Summary</option>
+                <option value="disabled">Do Not Send</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-extrabold text-red-400 border-b border-white/10 pb-2 mb-4 uppercase tracking-wider">4. Security</h2>
+          <div>
+            <label for="settings-password" class="block text-sm font-bold text-gray-300 mb-2">Change Password (Option 10)</label>
+            <input type="password" id="settings-password" placeholder="Enter new password (leave blank to keep current)" class="w-full px-4 py-3 rounded-xl text-white bg-slate-900/80 border-2 border-white/10 focus:outline-none focus:border-purple-500 transition">
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:opacity-90 rounded-xl font-bold transition border border-white/10 shadow-lg">
+          Save All 10 Settings Settings
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // Initialize & populate settings fields on page load
+    function loadCurrentSettings() {
+      const activeUser = getSessionUser();
+      if (!activeUser) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      // 1. Username
+      document.getElementById("settings-username").value = `@${activeUser.username}`;
+
+      // Pull from Local Storage fallback database or configure default values
+      const db = getLocalDB();
+      const userRecord = db.users[activeUser.email] || {};
+
+      // Load all 10 editable variables dynamically
+      document.getElementById("settings-email").value = userRecord.email || activeUser.email; // Option 1
+      document.getElementById("settings-bio").value = userRecord.bio || ""; // Option 2
+      document.getElementById("settings-theme").value = userRecord.theme || "midnight"; // Option 3
+      document.getElementById("settings-font").value = userRecord.font || "sans"; // Option 4
+      document.getElementById("settings-font-size").value = userRecord.fontSize || "medium"; // Option 5
+      document.getElementById("settings-privacy").value = userRecord.privacy || "public"; // Option 6
+      document.getElementById("settings-allow-follows").value = userRecord.allowFollows || "yes"; // Option 7
+      document.getElementById("settings-email-alerts").value = userRecord.emailAlerts || "enabled"; // Option 8
+      document.getElementById("settings-weekly-stats").value = userRecord.weeklyReports || "enabled"; // Option 9
+      document.getElementById("settings-password").value = ""; // Option 10 (blank initial field)
+    }
+
+    // Save All 10 configurations across either live database/offline fallbacks
+    async function saveProfileSettings(event) {
+      event.preventDefault();
+      const current = getSessionUser();
+      if (!current) return;
+
+      const updatedFields = {
+        email: document.getElementById("settings-email").value.trim(), // Option 1
+        bio: document.getElementById("settings-bio").value.trim(), // Option 2
+        theme: document.getElementById("settings-theme").value, // Option 3
+        font: document.getElementById("settings-font").value, // Option 4
+        fontSize: document.getElementById("settings-font-size").value, // Option 5
+        privacy: document.getElementById("settings-privacy").value, // Option 6
+        allowFollows: document.getElementById("settings-allow-follows").value, // Option 7
+        emailAlerts: document.getElementById("settings-email-alerts").value, // Option 8
+        weeklyReports: document.getElementById("settings-weekly-stats").value, // Option 9
+        password: document.getElementById("settings-password").value // Option 10
+      };
+
+      try {
+        // Attempt posting full batch updates to server if live
+        const response = await fetch(`${API_URL}/profile/update-settings`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username: current.username, ...updatedFields })
+        });
+        
+        if (response.ok) {
+          current.email = updatedFields.email;
+          localStorage.setItem("currentUser", JSON.stringify(current));
+          alert("🎉 System updated! All 10 options saved to the server.");
+          return;
+        }
+      } catch (err) {
+        console.warn("Backend offline. Storing all 10 metrics locally...");
+        
+        const db = getLocalDB();
+        const localUser = db.users[current.email];
+        
+        if (localUser) {
+          // If email was updated, transition database slots
+          if (current.email !== updatedFields.email) {
+            if (db.users[updatedFields.email]) {
+              alert("This email is already in use by another local user.");
+              return;
+            }
+            db.users[updatedFields.email] = { ...localUser };
+            delete db.users[current.email];
+          }
+
+          // Write updated values
+          db.users[updatedFields.email].email = updatedFields.email;
+          db.users[updatedFields.email].bio = updatedFields.bio;
+          db.users[updatedFields.email].theme = updatedFields.theme;
+          db.users[updatedFields.email].font = updatedFields.font;
+          db.users[updatedFields.email].fontSize = updatedFields.fontSize;
+          db.users[updatedFields.email].privacy = updatedFields.privacy;
+          db.users[updatedFields.email].allowFollows = updatedFields.allowFollows;
+          db.users[updatedFields.email].emailAlerts = updatedFields.emailAlerts;
+          db.users[updatedFields.email].weeklyReports = updatedFields.weeklyReports;
+
+          if (updatedFields.password) {
+            db.users[updatedFields.email].password = updatedFields.password;
+          }
+          
+          saveLocalDB(db);
+          
+          // Re-establish session values
+          localStorage.setItem("currentUser", JSON.stringify({ 
+            username: current.username, 
+            email: updatedFields.email 
+          }));
+          
+          alert("🎉 Success! All 10 features updated and stored locally.");
+          loadCurrentSettings();
+        }
+      }
+    }
+
+    loadCurrentSettings();
+  </script>
+</body>
+</html>

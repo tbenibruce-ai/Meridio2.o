@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Library - Meridio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body text-white font-sans min-h-screen">
+
+  <nav class="p-5 flex justify-between items-center glass-panel m-4 rounded-2xl">
+    <a href="index.html" class="text-3xl font-black tracking-wider text-white">🖋️ Meridio</a>
+    <div id="nav-auth-links" class="space-x-4 flex items-center">
+      <a href="dashboard.html" class="px-4 py-2 text-gray-300 hover:text-white font-semibold transition">Dashboard</a>
+      <a href="library.html" id="nav-library" class="px-4 py-2 text-white bg-blue-600 rounded-xl font-bold shadow-md transition">My Library</a>
+      <button onclick="signOut()" class="px-6 py-2.5 bg-red-600/30 text-red-200 hover:bg-red-600/50 font-bold rounded-xl shadow-lg transition border border-red-500/30">Sign Out</button>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto p-6 lg:p-10 overflow-y-auto">
+    <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-10">
+      <div>
+        <h1 class="text-4xl font-extrabold tracking-tight">Your Library</h1>
+        <p class="text-gray-300">Maintain and organize your published books and articles.</p>
+      </div>
+      <a href="publish.html" class="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl font-bold border border-white/10 hover:scale-105 transition shadow-lg">
+        Create New Draft
+      </a>
+    </header>
+
+    <section class="glass-panel rounded-3xl p-6">
+      <div id="publications-list" class="space-y-4">
+        <div class="text-center text-gray-400 py-12">Loading your creator library...</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // Security Guard: Kick unauthenticated guests back to the index view
+    const sessionUser = getSessionUser();
+    if (!sessionUser) {
+      window.location.href = "login.html";
+    } else {
+      // Fire the dashboard compiler to build out the internal component cards 
+      loadDashboard();
+    }
+  </script>
+</body>
+</html>

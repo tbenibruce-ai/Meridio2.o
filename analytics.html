@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics - Meridio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body text-white font-sans flex">
+
+  <main class="flex-grow p-6 lg:p-10 overflow-y-auto">
+    <header class="mb-10">
+      <h1 class="text-4xl font-extrabold tracking-tight">Performance Analytics</h1>
+      <p class="text-gray-300">Detailed breakdown of your readership, network, and balance metrics.</p>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      
+      <section class="glass-panel p-6 rounded-3xl">
+        <h2 class="text-xl font-bold mb-4 border-b border-white/10 pb-2"><i class="fa-solid fa-users text-purple-400 mr-2"></i> Followers List</h2>
+        <div id="followers-directory" class="space-y-3 max-h-64 overflow-y-auto pr-2">
+          <p class="text-gray-400 text-sm">Loading your connection circle...</p>
+        </div>
+      </section>
+
+      <section class="glass-panel p-6 rounded-3xl">
+        <h2 class="text-xl font-bold mb-4 border-b border-white/10 pb-2"><i class="fa-solid fa-coins text-emerald-400 mr-2"></i> Payout Ledger</h2>
+        <div class="space-y-4">
+          <div class="flex justify-between items-center bg-slate-900/50 p-4 rounded-xl">
+            <span>Platform Royalty Rate</span>
+            <span class="font-bold text-emerald-400">0.10 Credits / View</span>
+          </div>
+          <div class="flex justify-between items-center bg-slate-900/50 p-4 rounded-xl">
+            <span>Pending Balance</span>
+            <span class="font-bold text-white">$<span id="payout-balance">0.00</span></span>
+          </div>
+          <button class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 rounded-xl font-bold transition">
+            Request Payout
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // Update active tab styling
+    document.getElementById("nav-analytics").className = "flex items-center space-x-3 p-3 rounded-xl bg-blue-600 text-white font-bold shadow-md";
+    
+    // Custom dashboard loaders to target analytics components
+    async function loadAnalyticsPage() {
+      const user = getSessionUser();
+      if(!user) return window.location.href = "login.html";
+      
+      const res = await fetch(`${API_URL}/profile/${user.username}`);
+      const data = await res.json();
+      if(res.ok) {
+        document.getElementById("payout-balance").innerText = data.credits.toFixed(2);
+        
+        const list = document.getElementById("followers-directory");
+        list.innerHTML = "";
+        if(data.followersList.length === 0) {
+          list.innerHTML = `<p class="text-gray-400 text-sm">You don't have any followers yet.</p>`;
+          return;
+        }
+        
+        data.followersList.forEach(follower => {
+          list.innerHTML += `
+            <div class="flex justify-between items-center p-3 bg-slate-900/40 rounded-xl">
+              <span class="font-bold text-gray-200">@${follower}</span>
+              <button onclick="viewAuthorProfile('${follower}')" class="text-xs text-blue-400 hover:underline">View Profile</button>
+            </div>
+          `;
+        });
+      }
+    }
+    loadAnalyticsPage();
+  </script>
+</body>
+</html>

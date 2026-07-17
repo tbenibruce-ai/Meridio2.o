@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meridio - Public Library</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body text-white font-sans min-h-screen">
+
+  <nav class="p-5 flex justify-between items-center glass-panel m-4 rounded-2xl">
+    <a href="index.html" class="text-3xl font-black tracking-wider text-white">🖋️ Meridio</a>
+    <div id="nav-auth-links" class="space-x-4">
+      <a href="login.html" id="link-login" class="px-4 py-2 text-gray-300 hover:text-white font-semibold transition">Log In</a>
+      <a href="signup.html" id="link-signup" class="px-6 py-2.5 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold rounded-xl shadow-lg hover:scale-105 transition border border-white/10">Sign Up</a>
+    </div>
+  </nav>
+
+  <header class="max-w-4xl mx-auto text-center my-16 px-4">
+    <h1 class="text-5xl font-extrabold mb-6 leading-tight tracking-tight text-white">Every Voice Deserves to be Read.</h1>
+    <p class="text-xl text-gray-300 mb-8">Publish your articles & books instantly, or dive into a world of free knowledge shared by creators globally.</p>
+    
+    <div class="relative max-w-xl mx-auto">
+      <input 
+        type="text" 
+        id="search-input"
+        placeholder="Search books, articles, or authors..." 
+        class="w-full px-6 py-4 rounded-full text-white bg-slate-900/90 border-2 border-white/20 focus:outline-none focus:border-purple-500 shadow-xl placeholder-gray-400"
+      >
+      <button onclick="triggerSearch()" class="absolute right-2 top-2 px-6 py-2 bg-gradient-to-r from-blue-600 to-purple-600 hover:opacity-90 text-white rounded-full transition font-bold border border-white/10">
+        Search
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pb-20">
+    <h2 class="text-3xl font-extrabold mb-8 text-white flex items-center gap-3">
+      <span>✨ Today's Featured Reads</span>
+    </h2>
+    
+    <div id="featured-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="col-span-3 text-center text-gray-400 py-12">Loading publications library...</div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // Initialize homepage by loading live books & articles from the backend
+    loadHomePublications();
+
+    // Dynamically adjust navigation if a user is already logged in
+    const sessionUser = getSessionUser();
+    if (sessionUser) {
+      const authLinks = document.getElementById("nav-auth-links");
+      authLinks.innerHTML = `
+        <a href="dashboard.html" class="px-4 py-2 text-gray-300 hover:text-white font-semibold transition">Go to Dashboard</a>
+        <button onclick="signOut()" class="px-6 py-2.5 bg-red-600/30 text-red-200 hover:bg-red-600/50 font-bold rounded-xl shadow-lg transition border border-red-500/30">Sign Out</button>
+      `;
+    }
+
+    // Handles user searches smoothly
+    function triggerSearch() {
+      const query = document.getElementById("search-input").value.trim();
+      loadHomePublications(query);
+    }
+
+    // Keypress listener for searching using the 'Enter' key
+    document.getElementById("search-input").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        triggerSearch();
+      }
+    });
+  </script>
+
+</body>
+</html>

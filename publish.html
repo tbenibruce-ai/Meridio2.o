@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meridio - Publish Story</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #020617; /* Slate-950 */
+            color: #f8fafc;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.5); /* Slate-800 with transparency */
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <nav class="border-b border-white/10 px-6 py-4 flex justify-between items-center bg-slate-900/50 backdrop-blur-md">
+        <a href="index.html" class="text-2xl font-black bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Meridio</a>
+        <div class="flex items-center space-x-4">
+            <a href="index.html" class="text-sm font-bold text-gray-300 hover:text-white transition">Home</a>
+            <a href="dashboard.html" class="text-sm font-bold text-gray-300 hover:text-white transition">Dashboard</a>
+            <button onclick="signOut()" class="text-sm font-bold text-red-400 hover:text-red-300 transition">Logout</button>
+        </div>
+    </nav>
+
+    <main class="flex-grow container mx-auto max-w-2xl px-4 py-12">
+        <div class="glass-panel p-8 md:p-10 rounded-3xl shadow-2xl border-t-4 border-t-purple-500 space-y-6">
+            <div>
+                <h2 class="text-3xl font-black text-white">Compose Masterpiece</h2>
+                <p class="text-sm text-gray-400 mt-1">Draft your item. If the backend registry is offline, your text cache auto-saves straight to local index matrices.</p>
+            </div>
+
+            <form id="publishForm" class="space-y-5">
+                <div class="flex flex-col space-y-2">
+                    <label for="title" class="text-sm font-bold text-gray-300">Manuscript Title</label>
+                    <input type="text" id="title" required placeholder="Enter compelling title..." 
+                           class="w-full bg-slate-900/60 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 transition">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="flex flex-col space-y-2">
+                        <label for="type" class="text-sm font-bold text-gray-300">Structural Format</label>
+                        <select id="type" class="w-full bg-slate-900/60 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition">
+                            <option value="article" class="bg-slate-950 text-white">Article</option>
+                            <option value="book" class="bg-slate-950 text-white">Book</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-col space-y-2">
+                        <label for="tags" class="text-sm font-bold text-gray-300">Tags / Genre</label>
+                        <input type="text" id="tags" placeholder="e.g., Technology, Fiction" 
+                               class="w-full bg-slate-900/60 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 transition">
+                    </div>
+                </div>
+
+                <div class="flex flex-col space-y-2">
+                    <label for="content" class="text-sm font-bold text-gray-300">Body Corpus Document</label>
+                    <textarea id="content" rows="10" required placeholder="Begin crafting your content narrative..." 
+                              class="w-full bg-slate-900/60 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 transition leading-relaxed"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 rounded-xl font-bold text-white shadow-lg transition duration-200">
+                    Commit to Meridio Network
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="border-t border-white/5 py-6 text-center text-xs text-gray-500">
+        Meridio Network System Engine Context Wrapper
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Security gate authorization interception
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!getSessionUser()) {
+                alert("Session unrecognized. Access portal verification credentials required.");
+                window.location.href = "login.html";
+            }
+        });
+
+        // Attach layout submission handler straight to the script framework hook function
+        document.getElementById("publishForm").addEventListener("submit", publishPost);
+    </script>
+</body>
+</html>
